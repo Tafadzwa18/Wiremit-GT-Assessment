@@ -82,3 +82,46 @@ sample data:
 ```bash
 docker compose down -v && docker compose up --build
 ```
+# Task 5: Presentation: Putting it together
+
+## 0. Start the backend
+
+```bash
+cd task4
+cp .env.example .env
+docker compose up --build -d
+```
+
+## 1. Web: React + Vite (`web/`)
+
+```bash
+cd task5/web
+cp .env.example .env      # VITE_API_URL=http://localhost:8000
+npm install
+npm run dev               # http://localhost:5173
+```
+
+One page, with:
+
+- a customer picker ("signed in as", for the demo)
+- a **Send money** form with a recipient and an amount
+- a **Transfers** table: newest first, with status filter chips (All / PENDING / PAID / FAILED /
+  CANCELLED), coloured status badges, and **Cancel** on PENDING rows
+- an API health indicator. Error messages are the API's own, for example
+  *"amount must be between USD 10.00 and USD 1000.00"*
+
+## 2. Mobile: Flutter (`mobile/`)
+
+```bash
+cd task5/mobile
+flutter pub get
+flutter run -d chrome                         # quickest for a screen-share
+flutter run -d emulator-5554                  # Android emulator (uses http://10.0.2.2:8000)
+flutter run --dart-define=API_URL=http://192.168.1.20:8000   # real phone on the same Wi-Fi
+```
+
+One screen with:
+
+- a customer dropdown in the app bar
+- status filter chips and a pull-to-refresh list of transfers, with **Cancel** on PENDING ones
+- a **Send money** button that opens a bottom sheet with recipient + amount; API errors show inline

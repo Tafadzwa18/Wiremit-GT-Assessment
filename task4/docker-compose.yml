@@ -17,6 +17,7 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ../task1/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ../task1/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ../task1:/sql:ro   # so queries.sql can be run: psql -f /sql/queries.sql
     ports:
       - "${DB_PORT_HOST:-5432}:5432"
     healthcheck:

@@ -9,3 +9,12 @@ __pycache__/
 # Secrets
 .env
 !.env.example
+# Node / web build output
+node_modules/
+dist/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
