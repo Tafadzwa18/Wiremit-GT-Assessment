@@ -11,3 +11,58 @@ what each file holds
 `seed.sql` -> Sample data
 `queries.sql` -> 1. stuck PENDING transfers, 2. totals per customer this month, 3. customers who never sent
 
+## Running it 
+
+
+```bash
+cd task4
+docker compose exec db psql -U wiremit -d wiremit -f /sql/queries.sql
+```
+
+With a local PostgreSQL instead:
+
+```bash
+createdb wiremit
+psql -d wiremit -f schema.sql -f seed.sql
+psql -d wiremit -f queries.sql
+```
+
+# Task 2: Fix the fee calculation 
+The orignal problem
+
+```
+def calculate _fee(amount): 
+    fee = amount * 0.3
+    if fee < 2: 
+        fee == 2
+    return round(fee)
+```
+
+## Run the tests
+
+```bash
+pip install -e task2 pytest
+cd task2 && pytest -v
+```
+
+
+# Task 3 :THE API
+
+The fee comes from The Task 2 package (`wiremit_fees`). 
+
+## Run locally (without Docker)
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\bin\activate
+pip install ./task2 -r task3/requirements-dev.txt
+cd task3
+export DB_HOST=localhost DB_USER=wiremit DB_PASSWORD=... DB_NAME=wiremit 
+uvicorn app.main:app --reload
+```
+
+## Tests
+
+```bash
+cd task3
+pytest -v
+```
