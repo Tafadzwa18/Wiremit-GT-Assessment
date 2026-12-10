@@ -66,3 +66,19 @@ uvicorn app.main:app --reload
 cd task3
 pytest -v
 ```
+
+# Task 4: Run it anywhere
+Should have Docker Desktop 
+
+```bash
+cd task4
+cp .env.example .env          # then set DB_PASSWORD to anything you like
+docker compose up --build     # add -d to run in the background
+```
+
+The schema and seed run **only when the database volume is empty**. To start again from the
+sample data:
+
+```bash
+docker compose down -v && docker compose up --build
+```
